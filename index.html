@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vale's Welding LLC | Commercial Welding and Pipefitting Labor in Savannah, GA</title>
+<meta name="description" content="Vale's Welding LLC is a labor-only welding and pipefitting subcontractor in Savannah, Georgia. Commercial interior work including schools and hospitals. Insured. Request labor today.">
+<meta name="theme-color" content="#17191c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vale's Welding LLC | Commercial Welding and Pipefitting Labor">
+<meta property="og:description" content="Labor-only welding and pipefitting for general and mechanical contractors in Savannah and the Georgia coast.">
+<meta property="og:image" content="assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Vale's Welding LLC","description":"Labor-only commercial welding and pipefitting subcontractor.","telephone":"+1-912-657-5060","email":"valesweldingsav@gmail.com","image":"assets/og.png","address":{"@type":"PostalAddress","addressLocality":"Savannah","addressRegion":"GA","postalCode":"31419","addressCountry":"US"},"founder":{"@type":"Person","name":"Valentin Trujillo-Guerrero"},"areaServed":["Savannah, GA","Chatham County, GA","Bryan County, GA","Effingham County, GA","Georgia coast"],"knowsAbout":["Pipefitting","Arc welding","Chiller piping","Cooling tower piping","Hydronic piping","Process piping","Pipe supports and hangers"]}
+</script>
+<style>
+/* VOICE occasion: a contractor's landing page, confident and exact
+   IDEA a piping isometric drawing and its title block, joined by the weld bead from the logo
+   PICTURE animated isometric of a chiller, pump and cooling tower piped together, welds landing at each joint
+   COLOUR charcoal ground, white ink, steel blue from the logo, paper white sections
+   TYPE Archivo wide italic for display (echoes the wordmark), Archivo text, IBM Plex Mono for drawing notes
+   LAYOUT laptop: headline left, drawing right, title block strip across the bottom; phone: headline, actions, drawing, title block */
+:root{color-scheme:light;--ink:#111214;--coal:#17191c;--coal2:#1f2226;--paper:#f2f3f5;--white:#fff;--blue:#2a6aa3;--hi:#72abd9;--steel:#8d949d;--mute:#5a616a;--rule:#d9dde2;--line:rgba(255,255,255,.13);--gut:max(5vw,16px,env(safe-area-inset-left,0px));--gutr:max(5vw,16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.6 Archivo,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+section{scroll-margin-top:76px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.dark{background:var(--coal);color:var(--white)}
+.paper{background:var(--paper)}
+h1,h2{font-family:Archivo,system-ui,sans-serif;font-style:italic;font-weight:800;font-stretch:125%;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6.4vw,86px);line-height:.96}
+h2{font-size:clamp(28px,3.7vw,48px);line-height:1.04}
+h3{font-size:19px;line-height:1.25;margin:0;font-weight:700}
+p{margin:0}
+.lede{font-size:clamp(17px,1.5vw,20px);line-height:1.55;max-width:34em}
+.dark .lede{color:#c9ced5}
+.mono{font:500 12px/1.4 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase}
+.bead{display:block;width:150px;height:12px;margin-top:18px;color:var(--blue)}
+.dark .bead{color:var(--hi)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:13px 22px;border-radius:3px;font:700 16px/1 Archivo,system-ui,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.btn svg{width:18px;height:18px;transition:transform .2s}
+.btn:hover svg.arr{transform:translateX(4px)}
+.btn:active{transform:translateY(1px)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:#1f5486}
+.btn-line{border-color:rgba(255,255,255,.4);color:#fff}
+.btn-line:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+
+#prog{position:fixed;left:0;top:0;height:4px;width:100%;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:repeating-linear-gradient(-55deg,var(--blue) 0 8px,#8fc0e6 8px 11px);pointer-events:none}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.nav .logo img{height:36px;width:auto}
+.nav nav{display:flex;gap:26px;margin-left:auto}
+.nav nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 0;border-bottom:2px solid transparent}
+.nav nav a:hover{border-color:var(--blue)}
+.nav .tel{font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.nav .btn{min-height:42px;padding:10px 16px;font-size:15px}
+
+.hero{position:relative;background:var(--coal);color:#fff;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:44px 44px}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(20px,3vw,48px);align-items:center;padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(28px,4vw,56px)}
+.hero h1 span{display:block}
+.hero .lede{margin-top:24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.fig{position:relative;aspect-ratio:560/312}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.grid{stroke:rgba(255,255,255,.06);stroke-width:1}
+.f-top{fill:#2c3036}.f-r{fill:#24272c}.f-l{fill:#1d2024}
+.f-top,.f-r,.f-l{stroke:rgba(255,255,255,.34);stroke-width:1;stroke-linejoin:round}
+.pipe{fill:none;stroke:var(--hi);stroke-width:3.4;stroke-linecap:round}
+.pipe.ret{stroke:#4d86b8}
+.hang{fill:none;stroke:rgba(255,255,255,.5);stroke-width:1.2}
+.weld{fill:#fff;stroke:var(--coal);stroke-width:1.5}
+.sym{fill:var(--coal);stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
+.lead{stroke:rgba(255,255,255,.45);stroke-width:1;fill:none}
+.lbl{font:500 9.5px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;fill:#b9c0c8}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .55s cubic-bezier(.6,0,.3,1) forwards}
+.pop{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .35s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.tb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.tb div{padding:16px 18px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tb dt{color:var(--steel)}
+.tb dd{margin:6px 0 0;font-weight:700;font-size:16px;line-height:1.3}
+.hero dl{margin:0}
+
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:clamp(28px,5vw,80px);align-items:start}
+.ledger{display:grid;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+.seam{border-radius:7px;background:repeating-linear-gradient(-35deg,var(--blue) 0 9px,#9cc6e8 9px 12px)}
+.ledger h3{font-size:22px;font-style:italic;font-stretch:125%;font-weight:800;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.ledger ul{list-style:none;margin:0;padding:0}
+.ledger li{padding:15px 0;border-bottom:1px solid var(--rule);font-weight:600;font-size:18px;line-height:1.35}
+.ledger li small{display:block;font-weight:400;font-size:15px;color:var(--mute);margin-top:3px}
+.note{margin-top:22px;color:var(--mute);font-size:15px}
+
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.cap{background:#fff;padding:28px 26px 30px;transition:background .25s,color .25s}
+.cap svg{width:34px;height:34px;color:var(--blue);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:color .25s}
+.cap h3{margin:18px 0 8px}
+.cap p{font-size:15.5px;line-height:1.5;color:var(--mute);transition:color .25s}
+.cap:hover{background:var(--ink);color:#fff}
+.cap:hover svg{color:var(--hi)}
+.cap:hover p{color:#c3c9d0}
+
+.shots{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;min-height:520px}
+.shots figure:first-child{grid-row:span 2}
+figure{margin:0;position:relative;display:flex;flex-direction:column}
+.ph{flex:1;min-height:200px;position:relative;display:grid;place-items:center;text-align:center;padding:24px;border:1px solid var(--line);color:#aeb5bd;background:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 1px,transparent 1px 12px),var(--coal2)}
+.ph::before,.ph::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--hi)}
+.ph::before{left:10px;top:10px;border-right:0;border-bottom:0}
+.ph::after{right:10px;bottom:10px;border-left:0;border-top:0}
+.ph.lt{color:var(--mute);border-color:var(--rule);background:repeating-linear-gradient(135deg,rgba(17,18,20,.06) 0 1px,transparent 1px 12px),var(--paper)}
+.ph.lt::before,.ph.lt::after{border-color:var(--blue)}
+figcaption{padding-top:10px;font-weight:700;font-size:16px}
+.shot{flex:1;width:100%;height:100%;min-height:200px;object-fit:cover;border-radius:2px;background:var(--coal2)}
+.shot.tall{aspect-ratio:4/5;flex:none;height:auto}
+@media(max-width:980px){.shot.tall{aspect-ratio:16/11}}
+
+.owner{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center}
+.owner .ph{aspect-ratio:4/5;flex:none}
+.big{font:italic 800 clamp(96px,15vw,200px)/.8 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.04em;color:var(--blue)}
+.yrs{display:flex;align-items:flex-end;gap:18px;margin-bottom:26px}
+.yrs span{font-weight:700;font-size:18px;line-height:1.25;max-width:9em;padding-bottom:6px}
+.owner h2{margin-bottom:18px}
+.owner p+p{margin-top:14px}
+.sig{margin-top:26px;padding-top:18px;border-top:2px solid var(--ink);font-weight:700}
+.sig small{display:block;font-weight:400;color:var(--mute);font-size:15px}
+
+.run{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.run::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:var(--blue)}
+.run li{position:relative;padding:38px 18px 0 0}
+.run li::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--blue)}
+.run li.home::before{background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 5px rgba(42,106,163,.25)}
+.run b{display:block;font-size:20px;line-height:1.2}
+.run span{color:var(--mute);font-size:15.5px}
+
+.inq{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);align-items:start}
+.people{margin-top:34px;border-top:1px solid var(--line)}
+.people a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.people a:hover b{color:var(--hi)}
+.people small{display:block;color:var(--steel);font-size:14px}
+.people b{font-size:20px;white-space:nowrap;transition:color .2s}
+.people .em b{font-size:17px;white-space:normal;overflow-wrap:anywhere;text-align:right}
+form,.done{background:#fff;color:var(--ink);padding:clamp(22px,3vw,38px);border-radius:4px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.fields .full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px}
+label i{font-style:normal;color:var(--mute);font-weight:400}
+input,select,textarea{width:100%;font:400 16px/1.3 Archivo,system-ui,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #c4cad1;border-radius:3px;padding:13px 12px;min-height:50px}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(42,106,163,.2)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+form .btn{width:100%;margin-top:22px;min-height:56px;font-size:17px}
+.fine{margin-top:12px;font-size:14px;color:var(--mute);text-align:center}
+.err{margin-top:14px;padding:12px 14px;background:#fdecec;color:#8a1c1c;border-radius:3px;font-size:15px}
+.done{text-align:center;padding-block:clamp(40px,6vw,72px)}
+.done svg{width:150px;height:12px;color:var(--blue);margin:0 auto 22px;display:block}
+.done h3{font-size:28px;font-style:italic;font-stretch:125%;font-weight:800;margin-bottom:10px}
+.done p{color:var(--mute)}
+.done a{color:var(--blue);font-weight:700}
+dialog{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:6px;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(10,11,13,.72);backdrop-filter:blur(3px)}
+dialog[open]{animation:rise .32s cubic-bezier(.2,.9,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.dhead{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:24px clamp(22px,3vw,38px) 18px;background:var(--coal);color:#fff}
+.dhead h2{font-size:clamp(24px,3vw,32px)}
+.dhead p{color:#c3c9d0;font-size:15px;margin-top:6px}
+.dhead .bead{width:120px;margin-top:12px}
+.x{flex:none;width:44px;height:44px;border-radius:3px;border:1.5px solid rgba(255,255,255,.3);background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+.x:hover{border-color:#fff}
+.x svg{width:18px;height:18px}
+dialog form,dialog .done{border-radius:0}
+.reqcard{background:#fff;color:var(--ink);border-radius:4px;padding:clamp(26px,3.5vw,44px)}
+.reqcard h3{font-size:26px;font-style:italic;font-stretch:125%;font-weight:800;margin-bottom:12px}
+.reqcard ol{margin:0 0 26px;padding-left:22px;color:var(--mute)}
+.reqcard li{padding:4px 0}
+.reqcard .btn{width:100%;min-height:58px;font-size:17px}
+.reqcard .fine{margin-top:14px}
+body.lock{overflow:hidden}
+
+footer{background:var(--ink);color:#b9c0c8;padding-block:48px 40px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+footer img{height:44px;width:auto;margin-bottom:16px}
+footer b{display:block;color:#fff;margin-bottom:8px}
+footer a{display:block;text-decoration:none;padding:3px 0}
+footer a:hover{color:#fff}
+.legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:var(--steel)}
+.bar{display:none}
+
+@media(max-width:980px){.nav nav{display:none}.nav .tel{margin-left:auto}.hero .top{grid-template-columns:minmax(0,1fr)}.tb{grid-template-columns:repeat(3,minmax(0,1fr))}.split,.owner,.inq,.head{grid-template-columns:minmax(0,1fr)}.caps{grid-template-columns:repeat(2,minmax(0,1fr))}.owner .ph{aspect-ratio:16/10}}
+@media(max-width:640px){body{font-size:16px;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}.nav .wrap{height:60px;gap:12px}.nav .logo img{height:30px}.nav .tel{display:none}.nav .btn{margin-left:auto}.tb{grid-template-columns:repeat(2,minmax(0,1fr))}.tb div{padding:13px 14px}.tb dd{font-size:15px}.ledger{grid-template-columns:minmax(0,1fr)}.seam{height:14px}.caps{grid-template-columns:minmax(0,1fr)}.cap{padding:22px 20px}.shots{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0}.shots figure:first-child{grid-row:auto}.ph{min-height:210px}.run{grid-template-columns:minmax(0,1fr)}.run::before{left:9px;right:auto;top:0;bottom:0;width:4px;height:auto}.run li{padding:0 0 26px 40px}.fields{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}.cta .btn{flex:1 1 100%}
+.bar{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:55;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(17,18,20,.96);border-top:1px solid var(--line)}.bar .btn{min-height:48px;padding:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.draw{animation:none;stroke-dashoffset:0}.pop{animation:none;opacity:1}.btn,.cap,.cap p,.cap svg{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bead" viewBox="0 0 150 12"><rect x="0" y="4" width="104" height="4" rx="2" fill="currentColor"/><path fill="currentColor" d="M100 10.5l7-9h8l-7 9zM112 10.5l7-9h8l-7 9zM124 10.5l7-9h8l-7 9zM136 10.5l7-9h5a2 2 0 0 1 1.6 3.2l-4.5 5.8z"/></symbol></svg>
+<div id="prog" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Vale's Welding LLC, back to top"><img src="assets/logo.png" alt="Vale's Welding and Piping LLC" width="900" height="295"></a>
+    <nav aria-label="Main">
+      <a href="#labor">Labor only</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#work">Work</a>
+      <a href="#area">Service area</a>
+    </nav>
+    <a class="tel" href="tel:+19126575060">(912) 657-5060</a>
+    <a class="btn btn-blue" href="#inquire">Request labor</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap top">
+    <div>
+      <h1><span>You run the job.</span><span>We bring the hands.</span></h1>
+      <p class="lede">Vale's Welding is a labor-only welding and pipefitting subcontractor in Savannah, Georgia. You supply the materials and equipment. We supply skilled labor that shows up and does it right.</p>
+      <div class="cta">
+        <a class="btn btn-blue" href="#inquire">Request labor <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-line" href="tel:+19126575060"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call (912) 657-5060</a>
+      </div>
+    </div>
+    <div class="fig"><svg id="iso" viewBox="0 0 560 312" role="img" aria-label="Isometric piping drawing: a chiller, a pump and a cooling tower connected by welded pipe runs on hangers"></svg></div>
+  </div>
+  <div class="wrap" style="padding-bottom:clamp(32px,5vw,64px)">
+    <dl class="tb">
+      <div><dt class="mono">Contractor</dt><dd>Vale's Welding LLC</dd></div>
+      <div><dt class="mono">Scope</dt><dd>Labor only</dd></div>
+      <div><dt class="mono">Work</dt><dd>Commercial interior</dd></div>
+      <div><dt class="mono">Experience</dt><dd>14 years hands-on</dd></div>
+      <div><dt class="mono">Base</dt><dd>Savannah, Georgia</dd></div>
+      <div><dt class="mono">Insured</dt><dd>GL and workers' comp</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="labor">
+  <div class="wrap split">
+    <div>
+      <h2>One clean split of responsibility.</h2>
+      <svg class="bead" aria-hidden="true"><use href="#bead"/></svg>
+      <p class="lede" style="margin-top:22px">Labor-only means no material markups and no surprises on the invoice. Your scope and ours meet at the weld.</p>
+    </div>
+    <div>
+      <div class="ledger">
+        <div>
+          <h3>You supply</h3>
+          <ul>
+            <li>Materials<small>Pipe, fittings, valves and consumables</small></li>
+            <li>Equipment<small>Whatever the job calls for on site</small></li>
+            <li>The plan<small>Drawings, schedule and direction</small></li>
+          </ul>
+        </div>
+        <div class="seam" aria-hidden="true"></div>
+        <div>
+          <h3>We supply</h3>
+          <ul>
+            <li>Skilled labor<small>Welding and pipefitting, done right the first time</small></li>
+            <li>14 years of experience<small>Hands-on, in commercial mechanical work</small></li>
+            <li>Insurance<small>General liability and workers' comp</small></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Built for general contractors, mechanical contractors and facility managers. We do not take residential work.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" id="capabilities">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>What we weld, fit and repair.</h2><svg class="bead" aria-hidden="true"><use href="#bead"/></svg></div>
+      <p class="lede">Put us on one scope or let us cover the whole piping side of the mechanical room. The work is the same every time: clean, tight and to your drawings.</p>
+    </div>
+    <div class="caps">
+      <article class="cap"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11h24M16 11v16M4 8v6M28 8v6M13 27h6"/></svg><h3>Commercial plumbing support</h3><p>Labor for commercial plumbing crews, working under the hiring contractor's direction.</p></article>
+      <article class="cap"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 27V13a7 7 0 0 1 7-7h13M4 27h6M27 3v6"/></svg><h3>Pipefitting</h3><p>Layout, fit-up and installation of piping systems to your drawings.</p></article>
+      <article class="cap"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27l9-11h15M17 16v7l7-7"/></svg><h3>Arc welding</h3><p>Arc welding on pipe and steel, done in place on the job.</p></article>
+      <article class="cap"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="24" height="14" rx="1.5"/><path d="M9 16c2-3.5 4 3.5 7 0s5 3.5 7 0"/></svg><h3>Chiller piping</h3><p>Chilled water lines, tie-ins and connections at the chiller.</p></article>
+      <article class="cap"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 5h12l5 22H5zM8.500 12h15M7 19h18"/></svg><h3>Cooling tower piping and repairs</h3><p>Condenser water piping, replacements and repair work at the tower.</p></article>
+      <article class="cap"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10"/><path d="M11 10.500L24.500 16 11 21.500z"/></svg><h3>Pump connections</h3><p>Suction and discharge piping fitted and welded at the pump.</p></article>
+      <article class="cap"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11h23l-4-4M28 21H5l4 4"/></svg><h3>Hydronic and process piping</h3><p>Heating, cooling and process lines for commercial buildings.</p></article>
+      <article class="cap"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h8M21 16h8M13 9l-3 14M22 9l-3 14"/></svg><h3>Mechanical repairs</h3><p>Leaks, damaged sections and worn components cut out and made right.</p></article>
+      <article class="cap"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22M16 5v13"/><circle cx="16" cy="23" r="5"/></svg><h3>Supports and hangers</h3><p>Installed so the piping stays exactly where it belongs.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="work">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Interior commercial work, including schools and hospitals.</h2><svg class="bead" aria-hidden="true"><use href="#bead"/></svg></div>
+      <p class="lede">We work commercial interiors only. That focus includes schools and hospitals, where clean work and reliable labor matter most.</p>
+    </div>
+    <!-- JOB PHOTOS: these are AI stand-ins. Swap each src for a real job photo in assets/photos, same names or update the src.
+ -->
+    <div class="shots">
+      <figure><img class="shot" src="assets/photos/mechanical-room.jpg" alt="Commercial mechanical room with welded chilled water piping, valves and hangers" loading="lazy" width="1448" height="1086"><figcaption>Mechanical rooms</figcaption></figure>
+      <figure><img class="shot" src="assets/photos/school.jpg" alt="School hallway under renovation with new piping above the open ceiling grid" loading="lazy" width="1400" height="933"><figcaption>Schools</figcaption></figure>
+      <figure><img class="shot" src="assets/photos/hospital.jpg" alt="Hospital mechanical room with base-mounted pumps and insulated piping" loading="lazy" width="1400" height="933"><figcaption>Hospitals</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="owner">
+  <div class="wrap owner">
+    <!-- OWNER PHOTO: swap assets/photos/welding.jpg for a real photo of Valentin on the job -->
+    <figure><img class="shot tall" src="assets/photos/welding.jpg" alt="Gloved hands arc welding a butt joint on carbon steel pipe" loading="lazy" width="1120" height="1400"></figure>
+    <div>
+      <div class="yrs"><div class="big">14</div><span>years of welding and fitting pipe by hand</span></div>
+      <h2>Owner-led, start to finish.</h2>
+      <p class="lede">Valentin Trujillo-Guerrero has spent 14 years doing this work with his own hands. When you bring in Vale's Welding, you deal directly with the person who owns the result.</p>
+      <p class="lede">No layers and no runaround. You get a straight answer on what we can do, when we can start and what it takes to finish.</p>
+      <p class="sig">Valentin Trujillo-Guerrero<small>Owner, Vale's Welding LLC</small></p>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" id="area">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Based in Savannah. Working the Georgia coast.</h2><svg class="bead" aria-hidden="true"><use href="#bead"/></svg></div>
+      <p class="lede">If your project sits along this run, we can be on it. Send the job location with your request and we will confirm.</p>
+    </div>
+    <ol class="run">
+      <li><b>Effingham County</b><span>Rincon, Springfield, Guyton</span></li>
+      <li class="home"><b>Savannah</b><span>Home base, Chatham County</span></li>
+      <li><b>Bryan County</b><span>Richmond Hill, Pembroke</span></li>
+      <li><b>Georgia coast</b><span>Projects up and down the coast</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band dark" id="inquire">
+  <div class="wrap inq">
+    <div>
+      <h2>Request labor for your next job.</h2>
+      <svg class="bead" aria-hidden="true"><use href="#bead"/></svg>
+      <p class="lede" style="margin-top:22px">Tell us where, when and how many hands you need. We will call you back to talk through the scope.</p>
+      <div class="people">
+        <a href="tel:+19126575060"><span>Valentin Trujillo-Guerrero<small>Owner</small></span><b>(912) 657-5060</b></a>
+        <a href="tel:+19122282253"><span>Felipe Rivera Trujillo<small>Office Manager</small></span><b>(912) 228-2253</b></a>
+        <a class="em" href="mailto:valesweldingsav@gmail.com"><span>Email<small>Drawings and bid invites welcome</small></span><b>valesweldingsav@gmail.com</b></a>
+      </div>
+    </div>
+    <div class="reqcard">
+      <h3>Takes about a minute.</h3>
+      <ol>
+        <li>Tell us the job location and type of work</li>
+        <li>Pick a start date and crew size</li>
+        <li>We call you back to talk through the scope</li>
+      </ol>
+      <a class="btn btn-blue" href="#inquire">Open the request form <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <p class="fine">Prefer to talk? Call <a href="tel:+19126575060">(912) 657-5060</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog id="rfqd" aria-labelledby="rfqd-t">
+  <div class="dhead">
+    <div><h2 id="rfqd-t">Request labor</h2><p>Where, when and how many hands. We call you back.</p><svg class="bead" aria-hidden="true"><use href="#bead"/></svg></div>
+    <button class="x" type="button" data-close aria-label="Close the request form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <div>
+      <!-- FORMSPREE: replace YOUR_FORM_ID below with the ID from your Formspree dashboard -->
+      <form id="rfq" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="hidden" name="_subject" value="New labor request from the Vale's Welding website">
+        <div class="hp" aria-hidden="true"><label for="gotcha">Leave this field empty</label><input id="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+        <div class="fields">
+          <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" required></div>
+          <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+          <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="full"><label for="f-loc">Job location</label><input id="f-loc" name="job_location" placeholder="City or site address" required></div>
+          <div><label for="f-type">Type of work</label>
+            <select id="f-type" name="type_of_work" required>
+              <option value="">Select one</option>
+              <option>Commercial plumbing support</option><option>Pipefitting</option><option>Arc welding</option><option>Chiller piping</option><option>Cooling tower piping or repairs</option><option>Pump connections</option><option>Hydronic or process piping</option><option>Mechanical repairs</option><option>Supports and hangers</option><option>Several of these</option><option>Something else</option>
+            </select></div>
+          <div><label for="f-crew">Crew size needed</label>
+            <select id="f-crew" name="crew_size">
+              <option>1</option><option>2</option><option>3 to 4</option><option>5 or more</option><option>Not sure yet</option>
+            </select></div>
+          <div class="full"><label for="f-start">Start date <i>(estimate is fine)</i></label><input id="f-start" name="start_date" type="date"></div>
+          <div class="full"><label for="f-msg">Message <i>(scope, duration, anything we should know)</i></label><textarea id="f-msg" name="message"></textarea></div>
+        </div>
+        <button class="btn btn-blue" type="submit">Send request <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        <p class="err" id="err" hidden>That did not go through. Please call (912) 657-5060 or email valesweldingsav@gmail.com.</p>
+        <p class="fine">Prefer to talk? Call <a href="tel:+19126575060">(912) 657-5060</a>.</p>
+      </form>
+      <div class="done" id="done" hidden tabindex="-1">
+        <svg aria-hidden="true"><use href="#bead"/></svg>
+        <h3>Request received.</h3>
+        <p>Thank you. We will call you back to talk through the job.<br>Need labor fast? Call <a href="tel:+19126575060">(912) 657-5060</a>.</p>
+        <p class="fine" id="demo" hidden>Preview mode: add your Formspree form ID to start receiving requests.</p>
+        <p style="margin-top:22px"><button class="btn btn-blue" type="button" data-close style="width:auto">Close</button></p>
+      </div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <div><img src="assets/logo-white.png" alt="Vale's Welding and Piping LLC" width="900" height="295"><p>Labor-only welding and pipefitting subcontractor for commercial interior work. Insured: general liability and workers' compensation.</p></div>
+    <div><b>Contact</b><a href="tel:+19126575060">Valentin: (912) 657-5060</a><a href="tel:+19122282253">Felipe: (912) 228-2253</a><a href="mailto:valesweldingsav@gmail.com">valesweldingsav@gmail.com</a></div>
+    <div><b>Service area</b>Savannah, Chatham County, Bryan County, Effingham County and the Georgia coast</div>
+    <p class="legal">&copy; <span id="yr">2026</span> Vale's Welding LLC, Savannah, Georgia. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="bar"><a class="btn btn-line" href="tel:+19126575060">Call</a><a class="btn btn-blue" href="#inquire">Request labor</a></div>
+
+<script>
+{
+  /* Scroll progress, drawn as a weld bead */
+  const prog = document.getElementById('prog');
+  const onScroll = () => { const m = document.documentElement.scrollHeight - innerHeight; prog.style.transform = 'scaleX(' + (m > 0 ? Math.min(1, scrollY / m) : 0) + ')'; };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* Hero isometric: chiller, pump and cooling tower piped together */
+  const svg = document.getElementById('iso');
+  if (svg) {
+    const S = 44, OX = 232, OY = 44, C = .866, STEP = .15;
+    const P = (x, y, z) => [OX + (x - y) * C * S, OY + (x + y) * .5 * S - z * S];
+    const pt = a => P(a[0], a[1], a[2]).map(n => n.toFixed(1)).join(',');
+    const poly = (pts, cls) => `<polygon class="${cls}" points="${pts.map(pt).join(' ')}"/>`;
+    const box = (x0, y0, z0, x1, y1, z1) =>
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], 'f-top') +
+      poly([[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]], 'f-r') +
+      poly([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], 'f-l');
+    let d = 2;
+    const run = (pts, cls) => {
+      let s = '', dots = '';
+      pts.forEach((p, i) => {
+        const q = P(p[0], p[1], p[2]);
+        if (i < pts.length - 1) s += `<path class="pipe ${cls} draw" pathLength="1" style="animation-delay:${((d + i) * STEP).toFixed(2)}s" d="M${pt(p)}L${pt(pts[i + 1])}"/>`;
+        dots += `<circle class="weld pop" style="animation-delay:${((d + i) * STEP + .1).toFixed(2)}s" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.8"/>`;
+      });
+      d += pts.length - 1;
+      return s + dots;
+    };
+    const hanger = (x, y, z, t) => { const a = P(x, y, z), b = P(x, y, z + .7); return `<g class="pop" style="animation-delay:${t}s"><path class="hang" d="M${a[0].toFixed(1)},${a[1].toFixed(1)}L${b[0].toFixed(1)},${b[1].toFixed(1)}M${(b[0] - 7).toFixed(1)},${b[1].toFixed(1)}h14"/></g>`; };
+    const label = (x, y, text, anchor, lead) => (lead ? `<path class="lead" d="${lead}"/>` : '') + `<text class="lbl" x="${x}" y="${y}" text-anchor="${anchor}">${text}</text>`;
+
+    let g = '';
+    for (let i = 0; i <= 9; i++) g += `<path class="grid" d="M${pt([i, 0, 0])}L${pt([i, 5.5, 0])}"/>`;
+    for (let j = 0; j <= 5; j++) g += `<path class="grid" d="M${pt([0, j, 0])}L${pt([9, j, 0])}"/>`;
+
+    const supply = [[2.4, 3.5, .9], [4, 3.5, .9], [4, 3.5, 2.8], [4, 1.5, 2.8], [7, 1.5, 2.8], [7, 1.5, 2.2]];
+    const ret = [[7, 2.5, .5], [7, 4.2, .5], [2.4, 4.2, .5]];
+    const chiller = box(0, 3, 0, 2.4, 4.6, 1.4), tower = box(6, .5, 0, 8, 2.5, 2.2);
+    const sup = run(supply, ''), rt = run(ret, 'ret');
+    const pump = P(4.4, 4.2, .5), valve = P(5.5, 1.5, 2.8), end = STEP * 9;
+    const ang = Math.atan2(.5, C) * 180 / Math.PI;
+    const symbols =
+      `<g class="pop" style="animation-delay:${end}s"><circle class="sym" cx="${pump[0].toFixed(1)}" cy="${pump[1].toFixed(1)}" r="9"/><path class="sym" transform="translate(${pump[0].toFixed(1)},${pump[1].toFixed(1)}) rotate(${180 - ang})" d="M-4-5L6 0-4 5z"/></g>` +
+      `<g class="pop" style="animation-delay:${end}s"><path class="sym" transform="translate(${valve[0].toFixed(1)},${valve[1].toFixed(1)}) rotate(${ang})" d="M-8-5.5L8 5.5V-5.5L-8 5.5z"/></g>`;
+    const hangers = hanger(4.7, 1.5, 2.8, end) + hanger(6.4, 1.5, 2.8, end) + hanger(4, 2.5, 2.8, end);
+    const w = P(4, 3.5, 2.8), h = P(6.4, 1.5, 3.5), ch = P(0, 3, 1.4), tw = P(8, 2.5, 0);
+    const labels =
+      label(ch[0].toFixed(0), (ch[1] - 10).toFixed(0), 'CHILLER', 'middle') +
+      label(tw[0].toFixed(0), (tw[1] + 22).toFixed(0), 'COOLING TOWER', 'middle') +
+      label((pump[0] - 4).toFixed(0), (pump[1] + 28).toFixed(0), 'PUMP', 'middle') +
+      label((w[0] - 22).toFixed(0), (w[1] - 22).toFixed(0), 'FIELD WELD', 'end', `M${(w[0] - 5).toFixed(1)},${(w[1] - 5).toFixed(1)}l-14,-14`) +
+      label((h[0] + 16).toFixed(0), (h[1] + 3).toFixed(0), 'HANGER', 'start', `M${(h[0] + 9).toFixed(1)},${h[1].toFixed(1)}h5`);
+    svg.innerHTML = g + chiller + tower + hangers + rt + sup + symbols + labels;
+  }
+
+  /* Inquiry form: posts to Formspree, shows a success state without leaving the page */
+  const form = document.getElementById('rfq'), done = document.getElementById('done'), err = document.getElementById('err');
+  const dlg = document.getElementById('rfqd');
+  const open = () => { if (!dlg.open) { form.hidden = false; done.hidden = true; err.hidden = true; dlg.showModal(); document.body.classList.add('lock'); setTimeout(() => document.getElementById('f-name').focus(), 60); } };
+  dlg.addEventListener('close', () => document.body.classList.remove('lock'));
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+  document.addEventListener('click', e => { const a = e.target.closest('a[href="#inquire"]'); if (a) { e.preventDefault(); open(); } });
+  if (location.hash === '#request') open();
+  const finish = demo => { form.hidden = true; done.hidden = false; document.getElementById('demo').hidden = !demo; dlg.scrollTop = 0; done.focus(); };
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (form.querySelector('[name=_gotcha]').value) return finish(false);
+    if (form.action.includes('YOUR_FORM_ID')) return finish(true);
+    const btn = form.querySelector('button'); btn.disabled = true; err.hidden = true;
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then(r => { if (!r.ok) throw new Error(r.status); finish(false); })
+      .catch(() => { err.hidden = false; btn.disabled = false; });
+  });
+}
+</script>
+</body>
+</html>
