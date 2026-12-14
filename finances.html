@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#17191c">
+<title>Vale's Books</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,62..125,700..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Vale's finance book: charcoal ground, steel blue from the logo, Archivo + Plex Mono for numbers. */
+:root{
+  --bg:#f2f3f5;--card:#fff;--card2:#f7f8fa;--line:#dde1e6;--ink:#111214;--mute:#5d646d;--faint:#8b929b;
+  --blue:#2a6aa3;--blue2:#1f5486;--blue-bg:rgba(42,106,163,.1);
+  --good:#1f8a52;--good-bg:rgba(31,138,82,.1);--warn:#b26a00;--warn-bg:rgba(178,106,0,.1);--bad:#b3261e;--bad-bg:rgba(179,38,30,.09);
+  --head:#17191c;--head-ink:#fff;--head-mute:#aab1b9;
+  --r:10px;color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111315;--card:#1a1d21;--card2:#202429;--line:#2c3137;--ink:#eceef0;--mute:#a1a8b0;--faint:#737a83;
+  --blue:#72abd9;--blue2:#9cc6e8;--blue-bg:rgba(114,171,217,.14);
+  --good:#4cc283;--good-bg:rgba(76,194,131,.13);--warn:#e2a54a;--warn-bg:rgba(226,165,74,.14);--bad:#ef7a72;--bad-bg:rgba(239,122,114,.13);
+  --head:#0b0c0e;--head-ink:#fff;--head-mute:#8d949d;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111315;--card:#1a1d21;--card2:#202429;--line:#2c3137;--ink:#eceef0;--mute:#a1a8b0;--faint:#737a83;
+  --blue:#72abd9;--blue2:#9cc6e8;--blue-bg:rgba(114,171,217,.14);
+  --good:#4cc283;--good-bg:rgba(76,194,131,.13);--warn:#e2a54a;--warn-bg:rgba(226,165,74,.14);--bad:#ef7a72;--bad-bg:rgba(239,122,114,.13);
+  --head:#0b0c0e;--head-ink:#fff;--head-mute:#8d949d;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Archivo,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.num,.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px))}
+
+header{background:var(--head);color:var(--head-ink);position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px)}
+.top{display:flex;align-items:center;gap:14px;height:62px}
+.top img{height:30px;width:auto}
+.top h1{font:italic 800 19px/1 Archivo,sans-serif;font-stretch:125%;margin:0;letter-spacing:-.01em}
+.top h1 small{display:block;font:500 11px/1.4 "IBM Plex Mono",monospace;font-style:normal;color:var(--head-mute);letter-spacing:.05em;text-transform:uppercase;margin-top:3px}
+.sync{margin-left:auto;display:flex;align-items:center;gap:8px;font:500 12px "IBM Plex Mono",monospace;color:var(--head-mute)}
+.dot{width:8px;height:8px;border-radius:50%;background:#4cc283}
+.dot.off{background:#e2a54a}
+.iconbtn{background:none;border:1px solid rgba(255,255,255,.22);color:var(--head-ink);border-radius:7px;height:34px;padding:0 10px;cursor:pointer;font-size:13px}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:none;border:0;color:var(--head-mute);padding:11px 14px 12px;font-weight:600;font-size:14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tab[aria-selected="true"]{color:#fff;border-color:#72abd9}
+.tab:hover{color:#fff}
+
+main{padding:22px 0 80px}
+h2{font:italic 800 24px/1.1 Archivo,sans-serif;font-stretch:125%;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 18px;max-width:60em}
+h3{font-size:16px;margin:0 0 10px}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.two{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.kpi .lab{font:500 11.5px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.kpi .val{font:600 26px/1.15 "IBM Plex Mono",monospace;margin-top:6px;letter-spacing:-.02em}
+.kpi .hint{color:var(--faint);font-size:13px;margin-top:4px}
+.val.good{color:var(--good)}.val.bad{color:var(--bad)}.val.warn{color:var(--warn)}
+.sec{margin-top:22px}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font:500 11.5px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.r,th.r{text-align:right}
+tr:last-child td{border-bottom:0}
+tfoot td{font-weight:700;border-top:2px solid var(--line)}
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.empty{color:var(--faint);padding:22px;text-align:center}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.p-good{background:var(--good-bg);color:var(--good)}.p-warn{background:var(--warn-bg);color:var(--warn)}.p-bad{background:var(--bad-bg);color:var(--bad)}.p-blue{background:var(--blue-bg);color:var(--blue)}.p-mute{background:var(--card2);color:var(--mute)}
+
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 12px;align-items:end}
+.form .wide{grid-column:span 2}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--mute);margin-bottom:4px}
+input,select,textarea{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:7px;padding:8px 10px;min-height:40px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:7px;border:1.5px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri:hover{background:var(--blue2);border-color:var(--blue2);color:#fff}
+:root[data-theme="dark"] .btn.pri,.btn.pri{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.pri{background:#2a6aa3;border-color:#2a6aa3}}
+:root[data-theme="dark"] .btn.pri{background:#2a6aa3;border-color:#2a6aa3}
+.btn.sm{min-height:30px;padding:3px 9px;font-size:13px}
+.btn.del:hover{border-color:var(--bad);color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.spacer{flex:1}
+.note{font-size:13px;color:var(--mute)}
+.callout{background:var(--blue-bg);border-radius:var(--r);padding:12px 14px;font-size:14px}
+
+/* sheet */
+.sheet{overflow:auto;max-height:70vh;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.sheet table{font-size:13px}
+.sheet th{position:sticky;top:0;background:var(--card2);z-index:1}
+.sheet td{padding:0;border-right:1px solid var(--line);min-width:110px}
+.sheet td.rn{min-width:34px;text-align:center;color:var(--faint);font:500 11px "IBM Plex Mono",monospace;background:var(--card2)}
+.sheet input,.sheet select{border:0;border-radius:0;min-height:34px;padding:6px 8px;background:transparent;box-shadow:none}
+.sheet input:focus,.sheet select:focus{background:var(--blue-bg);box-shadow:inset 0 0 0 2px var(--blue)}
+.sheet .ro{padding:6px 8px;color:var(--mute);white-space:nowrap}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;background:var(--head);padding:24px}
+.login form{background:#fff;color:#111214;border-radius:12px;padding:30px;width:min(380px,100%)}
+.login img{height:40px;margin-bottom:18px}
+.login h2{color:#111214}
+.login input{background:#fff;color:#111214;border-color:#c4cad1}
+.err{color:var(--bad);font-size:14px;margin-top:10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111214;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;z-index:50;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+
+@media (max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.form .wide{grid-column:auto}}
+@media (max-width:520px){.top h1 small{display:none}.sync span{display:none}.kpi .val{font-size:21px}h2{font-size:21px}}
+</style>
+</head>
+<body>
+
+<div class="login" id="login" hidden>
+  <form id="loginForm">
+    <img src="assets/logo.png" alt="Vale's Welding and Piping LLC">
+    <h2>Vale's Books</h2>
+    <p class="sub" style="color:#5d646d">Enter the password to open the finances.</p>
+    <label for="pw" style="color:#5d646d">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button class="btn pri" style="width:100%;margin-top:14px" type="submit">Open</button>
+    <p class="err" id="loginErr" hidden></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <img src="assets/logo-white.png" alt="Vale's Welding and Piping LLC">
+      <h1>Books<small>Vale's Welding LLC</small></h1>
+      <div class="sync"><i class="dot" id="dot"></i><span id="syncTxt">Synced</span></div>
+      <button class="iconbtn" id="themeBtn" title="Switch light or dark">Theme</button>
+      <button class="iconbtn" id="outBtn">Log out</button>
+    </div>
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script>
+(function(){
+"use strict";
+/* ---------- state ---------- */
+var TOKEN_KEY="vales_books_token", THEME_KEY="vales_books_theme";
+var R={};                 // id -> record
+var TAB="overview";
+var editing=false, pending=0, lastOk=0;
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){return null;}}
+
+/* ---------- helpers ---------- */
+function $(s,el){return (el||document).querySelector(s);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function n(v){var x=parseFloat(String(v==null?"":v).replace(/[$,\s]/g,""));return isFinite(x)?x:0;}
+function money(v){var x=n(v),neg=x<0;x=Math.abs(x);return (neg?"-":"")+"$"+x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function hrs(v){return (Math.round(n(v)*100)/100).toLocaleString("en-US");}
+function uid(p){return p+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function iso(d){d=d||new Date();var z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10);}
+function today(){return iso(new Date());}
+function pd(s){if(!s)return null;var p=String(s).split("-");if(p.length<3)return null;return new Date(+p[0],+p[1]-1,+p[2]);}
+function addDays(s,k){var d=pd(s)||new Date();d.setDate(d.getDate()+k);return iso(d);}
+function fmtD(s){var d=pd(s);return d?d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"";}
+function weekStart(s){var d=pd(s)||new Date();var k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return iso(d);} // Monday
+function friday(ws){return addDays(ws,4);}
+function nextFriday(){var t=today(),f=friday(weekStart(t));return f>=t?f:addDays(f,7);}
+function all(t){return Object.keys(R).map(function(k){return R[k];}).filter(function(r){return r.t===t;});}
+function byDate(a,b){return String(b.date||"").localeCompare(String(a.date||""));}
+function name(id){var r=R[id];return r?(r.name||r.num||""):"";}
+function toast(m){var t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(function(){t.hidden=true;},2600);}
+
+/* ---------- api ---------- */
+function api(path,opt){
+  opt=opt||{};var h={"Content-Type":"application/json"};var t=ls(TOKEN_KEY);if(t)h.Authorization="Bearer "+t;
+  return fetch("/api/"+path,{method:opt.method||"GET",headers:h,body:opt.body?JSON.stringify(opt.body):undefined}).then(function(r){
+    if(r.status===401){ls(TOKEN_KEY,null);showLogin();throw new Error("auth");}
+    return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.error||r.status);return j;});
+  });
+}
+function setSync(ok,txt){$("#dot").className="dot"+(ok?"":" off");$("#syncTxt").textContent=txt;}
+function load(){
+  return api("fin").then(function(j){
+    if(pending>0)return;
+    var next={};(j.records||[]).forEach(function(r){next[r.id]=r;});R=next;lastOk=Date.now();setSync(true,"Synced");
+    if(!editingNow())render();
+  }).catch(function(e){if(e.message!=="auth")setSync(false,"Offline");});
+}
+function save(recs,dels){
+  recs=recs||[];dels=dels||[];
+  recs.forEach(function(r){R[r.id]=r;});dels.forEach(function(id){delete R[id];});
+  pending++;setSync(true,"Saving");
+  return api("fin",{method:"POST",body:{put:recs,del:dels}}).then(function(){pending--;setSync(true,"Saved");})
+    .catch(function(e){pending--;if(e.message!=="auth"){setSync(false,"Not saved");toast("Could not save. Check the connection and try again.");}});
+}
+var DIRTY=false;
+document.addEventListener("input",function(e){if(e.target.closest&&e.target.closest("#main")&&!e.target.dataset.cell)DIRTY=true;});
+function editingNow(){var a=document.activeElement;return DIRTY||!!(a&&a.closest&&a.closest("#main")&&/INPUT|SELECT|TEXTAREA/.test(a.tagName));}
+
+/* ---------- derived numbers ---------- */
+function workerOf(h){return R[h.worker]||{};}
+function isOwner(w){return /owner/i.test(w.role||"");}
+function hourCost(h){var w=workerOf(h);return isOwner(w)?0:n(h.hours)*n(h.payRate);}
+function hourBill(h){return n(h.hours)*n(h.billRate);}
+function invStatus(i){if(i.paid)return["Paid","p-good"];if(!i.sent)return["Draft","p-mute"];if(i.due&&i.due<today())return["Overdue","p-bad"];return["Sent","p-blue"];}
+function inMonth(s,ym){return s&&String(s).slice(0,7)===ym;}
+function inYear(s,y){return s&&String(s).slice(0,4)===String(y);}
+
+/* ---------- tabs ---------- */
+var TABS=[["overview","Overview"],["hours","Hours"],["invoices","Invoices"],["pay","Worker pay"],["expenses","Expenses & bills"],["jobs","Jobs"],["workers","Workers"],["sheet","Sheet"]];
+function drawTabs(){
+  $("#tabs").innerHTML=TABS.map(function(t){return '<button class="tab" role="tab" aria-selected="'+(t[0]===TAB)+'" data-tab="'+t[0]+'">'+t[1]+'</button>';}).join("");
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-tab]");if(t){TAB=t.dataset.tab;ls("vales_books_tab",TAB);drawTabs();render();window.scrollTo(0,0);}
+});
+
+function render(){
+  var f={overview:vOverview,hours:vHours,invoices:vInvoices,pay:vPay,expenses:vExpenses,jobs:vJobs,workers:vWorkers,sheet:vSheet}[TAB]||vOverview;
+  DIRTY=false;var y=window.scrollY;$("#main").innerHTML=f();window.scrollTo(0,y);after();
+}
+var AFTER=[];function after(){var a=AFTER;AFTER=[];a.forEach(function(fn){fn();});}
+
+function opts(list,sel,blank){return (blank!==undefined?'<option value="">'+esc(blank)+'</option>':"")+list.map(function(o){var v=typeof o==="string"?o:o[0],l=typeof o==="string"?o:o[1];return '<option value="'+esc(v)+'"'+(String(v)===String(sel)?" selected":"")+'>'+esc(l)+'</option>';}).join("");}
+function jobOpts(sel,blank){return opts(all("job").sort(function(a,b){return (a.status==="Done")-(b.status==="Done");}).map(function(j){return[j.id,j.name+(j.gc?" ("+j.gc+")":"")];}),sel,blank);}
+function workerOpts(sel,blank){return opts(all("worker").map(function(w){return[w.id,w.name];}),sel,blank);}
+
+/* ---------- Overview ---------- */
+function vOverview(){
+  var T=today(),ym=T.slice(0,7),yr=T.slice(0,4);
+  var inv=all("invoice"),hours=all("hours"),pay=all("pay"),exp=all("expense");
+  var inM=inv.filter(function(i){return inMonth(i.paid,ym);}).reduce(function(s,i){return s+n(i.amount);},0);
+  var outM=pay.filter(function(p){return inMonth(p.date,ym);}).reduce(function(s,p){return s+n(p.amount);},0)
+          +exp.filter(function(e){return e.status==="Paid"&&inMonth(e.date,ym);}).reduce(function(s,e){return s+n(e.amount);},0);
+  var owed=inv.filter(function(i){return i.sent&&!i.paid;});var owedT=owed.reduce(function(s,i){return s+n(i.amount);},0);
+  var overdue=owed.filter(function(i){return i.due&&i.due<T;});
+  var unbilled=hours.filter(function(h){return !h.inv;});var unbilledT=unbilled.reduce(function(s,h){return s+hourBill(h);},0);
+  var toPay=hours.filter(function(h){return !h.pay&&!isOwner(workerOf(h));});var toPayT=toPay.reduce(function(s,h){return s+hourCost(h);},0);
+  var bills=exp.filter(function(e){return e.status!=="Paid";}).sort(function(a,b){return String(a.date).localeCompare(String(b.date));});
+  var soon=bills.filter(function(e){return e.date<=addDays(T,45);});
+  // year to date
+  var earnedY=hours.filter(function(h){return inYear(h.date,yr);}).reduce(function(s,h){return s+hourBill(h);},0);
+  var collectedY=inv.filter(function(i){return inYear(i.paid,yr);}).reduce(function(s,i){return s+n(i.amount);},0);
+  var laborY=pay.filter(function(p){return inYear(p.date,yr);}).reduce(function(s,p){return s+n(p.amount);},0);
+  var expY=exp.filter(function(e){return e.status==="Paid"&&inYear(e.date,yr);}).reduce(function(s,e){return s+n(e.amount);},0);
+  var profitY=collectedY-laborY-expY;
+  // by job
+  var jobs=all("job").map(function(j){
+    var hs=hours.filter(function(h){return h.job===j.id;});
+    var earned=hs.reduce(function(s,h){return s+hourBill(h);},0),labor=hs.reduce(function(s,h){return s+hourCost(h);},0);
+    var ex=exp.filter(function(e){return e.job===j.id;}).reduce(function(s,e){return s+n(e.amount);},0);
+    var hh=hs.reduce(function(s,h){return s+n(h.hours);},0);
+    return {j:j,h:hh,earned:earned,labor:labor,ex:ex,profit:earned-labor-ex};
+  });
+  // this week
+  var ws=weekStart(T),wk=hours.filter(function(h){return h.date>=ws&&h.date<=addDays(ws,6);});
+  var people={};wk.forEach(function(h){people[h.worker]=(people[h.worker]||0)+n(h.hours);});
+
+  var h='<h2>Overview</h2><p class="sub">'+esc(new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"}))+'. Everything here comes from the other tabs.</p>';
+  h+='<div class="grid kpis">'+
+    kpi("Money in this month",money(inM),"good","Invoices paid in "+new Date().toLocaleDateString("en-US",{month:"long"}))+
+    kpi("Money out this month",money(outM),"","Worker checks + paid bills")+
+    kpi("GCs owe Vale's",money(owedT),overdue.length?"bad":"",owed.length+" invoice"+(owed.length===1?"":"s")+(overdue.length?", "+overdue.length+" overdue":""))+
+    kpi("Not billed yet",money(unbilledT),unbilledT?"warn":"",hrs(unbilled.reduce(function(s,h){return s+n(h.hours);},0))+" hours to invoice")+
+  '</div>';
+  h+='<div class="grid kpis" style="margin-top:14px">'+
+    kpi("Workers to pay Friday",money(toPayT),toPayT?"warn":"","Unpaid hours, next check day "+fmtD(nextFriday()))+
+    kpi("Profit this year",money(profitY),profitY>=0?"good":"bad","Collected minus labor and paid bills")+
+    kpi("Set aside for taxes",money(Math.max(0,profitY)*0.25),"","About 25% of profit")+
+    kpi("Earned this year",money(earnedY),"","All hours × bill rate, billed or not")+
+  '</div>';
+
+  h+='<div class="grid two sec"><div><h3>Profit by job</h3><div class="tbl"><table><thead><tr><th>Job</th><th class="r">Hours</th><th class="r">Earned</th><th class="r">Labor</th><th class="r">Expenses</th><th class="r">Profit</th></tr></thead><tbody>';
+  if(!jobs.length)h+='<tr><td colspan="6" class="empty">No jobs yet.</td></tr>';
+  jobs.forEach(function(x){h+='<tr><td><b>'+esc(x.j.name)+'</b><div class="note">'+esc(x.j.gc||"")+' · '+statusPill(x.j.status)+'</div></td><td class="r num">'+hrs(x.h)+'</td><td class="r num">'+money(x.earned)+'</td><td class="r num">'+money(x.labor)+'</td><td class="r num">'+money(x.ex)+'</td><td class="r num" style="color:var('+(x.profit>=0?"--good":"--bad")+')">'+money(x.profit)+'</td></tr>';});
+  h+='</tbody></table></div><p class="note" style="margin-top:8px">Earned = hours × the job\'s bill rate. Labor = 1099 worker hours × their pay rate. Valentin\'s own hours count as earned but not as labor.</p></div>';
+
+  h+='<div><h3>Bills coming up</h3><div class="tbl"><table><tbody>';
+  if(!soon.length)h+='<tr><td class="empty">Nothing due in the next 45 days.</td></tr>';
+  soon.forEach(function(e){var late=e.date<T;h+='<tr><td><b class="num">'+fmtD(e.date)+'</b>'+(late?' <span class="pill p-bad">Late</span>':'')+'<div class="note">'+esc(e.vendor)+'</div></td><td class="r num">'+money(e.amount)+'</td><td class="r"><button class="btn sm" data-paybill="'+e.id+'">Mark paid</button></td></tr>';});
+  h+='</tbody></table></div>';
+  h+='<h3 style="margin-top:18px">Hours this week</h3><div class="tbl"><table><tbody>';
+  var pk=Object.keys(people);if(!pk.length)h+='<tr><td class="empty">No hours logged since Monday.</td></tr>';
+  pk.forEach(function(id){h+='<tr><td>'+esc(name(id)||"Unknown")+'</td><td class="r num">'+hrs(people[id])+' h</td></tr>';});
+  h+='</tbody></table></div></div></div>';
+
+  if(overdue.length){h+='<div class="sec callout"><b>Overdue:</b> '+overdue.map(function(i){return esc(i.num)+' ('+money(i.amount)+', due '+fmtD(i.due)+')';}).join(", ")+'. Follow up with the GC.</div>';}
+  return h;
+}
+function kpi(l,v,c,hint){return '<div class="card kpi"><div class="lab">'+esc(l)+'</div><div class="val '+(c||"")+'">'+v+'</div><div class="hint">'+esc(hint||"")+'</div></div>';}
+function statusPill(s){var c={Active:"p-good",Upcoming:"p-blue",Done:"p-mute"}[s]||"p-mute";return '<span class="pill '+c+'">'+esc(s||"")+'</span>';}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-paybill]");if(!b)return;var r=Object.assign({},R[b.dataset.paybill]);r.status="Paid";r.paidOn=today();save([r]).then(render);render();toast("Marked paid");});
+
+/* ---------- Hours ---------- */
+var hoursWeek=null;
+function vHours(){
+  var ws=hoursWeek||weekStart(today());
+  var list=all("hours").filter(function(h){return h.date>=ws&&h.date<=addDays(ws,6);}).sort(function(a,b){return String(a.date).localeCompare(String(b.date))||name(a.worker).localeCompare(name(b.worker));});
+  var tot=list.reduce(function(s,h){return s+n(h.hours);},0),bill=list.reduce(function(s,h){return s+hourBill(h);},0),cost=list.reduce(function(s,h){return s+hourCost(h);},0);
+  var h='<h2>Hours</h2><p class="sub">Log every person\'s hours each day. These feed the invoices to the GC and the Friday checks.</p>';
+  h+='<div class="card"><form class="form" id="hForm">'+
+    '<div><label>Date</label><input type="date" name="date" value="'+today()+'" required></div>'+
+    '<div><label>Person</label><select name="worker" required>'+workerOpts("", "Pick one")+'</select></div>'+
+    '<div class="wide"><label>Job</label><select name="job" required>'+jobOpts("", "Pick one")+'</select></div>'+
+    '<div><label>Hours</label><input name="hours" inputmode="decimal" placeholder="8" required></div>'+
+    '<div><label>Note</label><input name="note" placeholder="Optional"></div>'+
+    '<div><button class="btn pri" type="submit" style="width:100%">Add hours</button></div>'+
+  '</form><p class="note" style="margin-top:8px">Pay rate comes from the Workers tab and bill rate from the Jobs tab at the moment you log it.</p></div>';
+  h+='<div class="row sec"><button class="btn sm" data-wk="-7">‹ Prev week</button><b class="mono">Week of '+fmtD(ws)+'</b><button class="btn sm" data-wk="7">Next week ›</button><button class="btn sm" data-wk="0">This week</button><span class="spacer"></span><span class="note num">'+hrs(tot)+' h · billed '+money(bill)+' · labor '+money(cost)+'</span></div>';
+  h+='<div class="tbl" style="margin-top:10px"><table><thead><tr><th>Date</th><th>Person</th><th>Job</th><th class="r">Hours</th><th class="r">Pay rate</th><th class="r">Bill rate</th><th>Status</th><th></th></tr></thead><tbody>';
+  if(!list.length)h+='<tr><td colspan="8" class="empty">No hours this week.</td></tr>';
+  list.forEach(function(x){var st=[];st.push(x.inv?'<span class="pill p-good">Invoiced</span>':'<span class="pill p-warn">Not invoiced</span>');if(!isOwner(workerOf(x)))st.push(x.pay?'<span class="pill p-good">Paid</span>':'<span class="pill p-warn">Unpaid</span>');
+    h+='<tr><td class="num">'+fmtD(x.date)+'</td><td>'+esc(name(x.worker))+'</td><td>'+esc(name(x.job))+(x.note?'<div class="note">'+esc(x.note)+'</div>':'')+'</td><td class="r num">'+hrs(x.hours)+'</td><td class="r num">'+(isOwner(workerOf(x))?'<span class="note">owner</span>':money(x.payRate))+'</td><td class="r num">'+money(x.billRate)+'</td><td>'+st.join(" ")+'</td><td class="r">'+(x.inv||x.pay?'':'<button class="btn sm del" data-delh="'+x.id+'">Delete</button>')+'</td></tr>';});
+  h+='</tbody></table></div>';
+  AFTER.push(function(){var f=$("#hForm");if(!f)return;f.onsubmit=function(e){e.preventDefault();var d=Object.fromEntries(new FormData(f));var w=R[d.worker]||{},j=R[d.job]||{};
+    if(!n(d.hours)){toast("Enter the hours");return;}
+    var r={id:uid("h"),t:"hours",date:d.date,worker:d.worker,job:d.job,hours:n(d.hours),payRate:isOwner(w)?0:n(w.rate),billRate:n(j.rate),note:d.note||"",inv:"",pay:""};
+    if(!n(j.rate))toast("Heads up: this job has no bill rate yet. Set it on the Jobs tab.");
+    hoursWeek=weekStart(d.date);save([r]);render();};});
+  return h;
+}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-wk]");if(b){var k=+b.dataset.wk;hoursWeek=k?addDays(hoursWeek||weekStart(today()),k):weekStart(today());render();}
+  var d=e.target.closest("[data-delh]");if(d&&confirmDel("these hours")){save([], [d.dataset.delh]);render();}});
+function confirmDel(what){return window.confirm("Delete "+what+"? This can't be undone.");}
+
+/* ---------- Invoices ---------- */
+function nextInvNum(){var y=today().slice(0,4),max=0;all("invoice").forEach(function(i){var m=/VW-(\d{4})-(\d+)/.exec(i.num||"");if(m&&m[1]===y)max=Math.max(max,+m[2]);});return "VW-"+y+"-"+String(max+1).padStart(3,"0");}
+function vInvoices(){
+  var h='<h2>Invoices</h2><p class="sub">Bill the GC from logged hours. Pick the job and the dates, check the total, then create it. Print it or save it as a PDF to send.</p>';
+  h+='<div class="card"><form class="form" id="iForm">'+
+    '<div class="wide"><label>Job</label><select name="job" required>'+jobOpts("", "Pick one")+'</select></div>'+
+    '<div><label>From</label><input type="date" name="from" value="'+weekStart(today())+'"></div>'+
+    '<div><label>To</label><input type="date" name="to" value="'+addDays(weekStart(today()),6)+'"></div>'+
+    '<div><button class="btn pri" type="submit" style="width:100%">Create invoice</button></div>'+
+  '</form><p class="note" id="iPrev" style="margin-top:8px">Only hours not already on an invoice are included.</p></div>';
+  var list=all("invoice").sort(function(a,b){return String(b.num).localeCompare(String(a.num));});
+  h+='<div class="tbl sec"><table><thead><tr><th>Invoice</th><th>Job</th><th>Period</th><th class="r">Amount</th><th>Sent</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>';
+  if(!list.length)h+='<tr><td colspan="8" class="empty">No invoices yet.</td></tr>';
+  list.forEach(function(i){var s=invStatus(i);h+='<tr><td class="mono"><b>'+esc(i.num)+'</b></td><td>'+esc(name(i.job))+'</td><td class="num">'+fmtD(i.from)+' to '+fmtD(i.to)+'</td><td class="r num">'+money(i.amount)+'</td><td class="num">'+fmtD(i.sent)+'</td><td class="num">'+fmtD(i.due)+'</td><td><span class="pill '+s[1]+'">'+s[0]+'</span>'+(i.paid?'<div class="note">'+fmtD(i.paid)+'</div>':'')+'</td><td class="r"><div class="row" style="justify-content:flex-end">'+
+    '<button class="btn sm" data-print="'+i.id+'">Print</button>'+
+    (!i.sent?'<button class="btn sm" data-sent="'+i.id+'">Mark sent</button>':'')+
+    (i.sent&&!i.paid?'<button class="btn sm" data-paid="'+i.id+'">Mark paid</button>':'')+
+    (!i.paid?'<button class="btn sm del" data-deli="'+i.id+'">Delete</button>':'')+'</div></td></tr>';});
+  h+='</tbody></table></div>';
+  AFTER.push(function(){var f=$("#iForm");if(!f)return;
+    function pick(){var d=Object.fromEntries(new FormData(f));return all("hours").filter(function(x){return !x.inv&&x.job===d.job&&(!d.from||x.date>=d.from)&&(!d.to||x.date<=d.to);});}
+    function prev(){var hs=pick();var t=hs.reduce(function(s,x){return s+hourBill(x);},0);$("#iPrev").textContent=f.job.value?hs.length+" entries, "+hrs(hs.reduce(function(s,x){return s+n(x.hours);},0))+" hours, total "+money(t)+".":"Only hours not already on an invoice are included.";}
+    f.onchange=prev;f.onsubmit=function(e){e.preventDefault();var d=Object.fromEntries(new FormData(f));var hs=pick();if(!hs.length){toast("No unbilled hours for that job and dates");return;}
+      var j=R[d.job]||{};var inv={id:uid("i"),t:"invoice",num:nextInvNum(),job:d.job,gc:j.gc||"",from:d.from,to:d.to,amount:Math.round(hs.reduce(function(s,x){return s+hourBill(x);},0)*100)/100,sent:"",due:"",paid:"",terms:n(j.terms)||30,notes:""};
+      var upd=hs.map(function(x){var c=Object.assign({},x);c.inv=inv.id;return c;});save([inv].concat(upd));render();toast("Invoice "+inv.num+" created");};});
+  return h;
+}
+document.addEventListener("click",function(e){
+  var b;
+  if((b=e.target.closest("[data-sent]"))){var r=Object.assign({},R[b.dataset.sent]);r.sent=today();r.due=addDays(r.sent,n(r.terms)||30);save([r]);render();toast("Marked sent. Due "+fmtD(r.due));}
+  else if((b=e.target.closest("[data-paid]"))){var p=Object.assign({},R[b.dataset.paid]);p.paid=today();save([p]);render();toast("Marked paid");}
+  else if((b=e.target.closest("[data-deli]"))&&confirmDel("this invoice (its hours go back to not invoiced)")){var id=b.dataset.deli;var upd=all("hours").filter(function(x){return x.inv===id;}).map(function(x){var c=Object.assign({},x);c.inv="";return c;});save(upd,[id]);render();}
+  else if((b=e.target.closest("[data-print]")))printInvoice(R[b.dataset.print]);
+});
+function printInvoice(inv){
+  if(!inv)return;var j=R[inv.job]||{};var hs=all("hours").filter(function(x){return x.inv===inv.id;});
+  var groups={};hs.forEach(function(x){var k=x.worker+"|"+x.billRate;groups[k]=groups[k]||{w:name(x.worker),rate:n(x.billRate),h:0};groups[k].h+=n(x.hours);});
+  var rows=Object.keys(groups).map(function(k){var g=groups[k];return '<tr><td>Labor: '+esc(g.w)+'</td><td class="r">'+hrs(g.h)+'</td><td class="r">'+money(g.rate)+'</td><td class="r">'+money(g.h*g.rate)+'</td></tr>';}).join("");
+  var days=hs.sort(function(a,b){return String(a.date).localeCompare(String(b.date));}).map(function(x){return '<tr><td>'+fmtD(x.date)+'</td><td>'+esc(name(x.worker))+'</td><td class="r">'+hrs(x.hours)+'</td></tr>';}).join("");
+  var w=window.open("","_blank");if(!w){toast("Allow pop-ups to print");return;}
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(inv.num)+'</title><style>body{font:14px/1.5 Arial,sans-serif;color:#111;margin:40px;max-width:760px}h1{font-size:28px;margin:0}table{width:100%;border-collapse:collapse;margin-top:14px}th,td{padding:8px;border-bottom:1px solid #ddd;text-align:left}.r{text-align:right}.top{display:flex;justify-content:space-between;align-items:flex-start}.muted{color:#555}.tot td{font-weight:bold;font-size:16px;border-top:2px solid #111}.bar{height:4px;background:#2a6aa3;margin:18px 0}@media print{body{margin:18px}}</style></head><body>'+
+    '<div class="top"><div><img src="'+location.origin+'/assets/logo.png" style="height:56px"><div class="muted" style="margin-top:8px">Vale\'s Welding LLC<br>10801 Middleground Rd Lot 42<br>Savannah, GA 31419<br>(912) 228-2253 · valesweldingsav@gmail.com<br>EIN 33-2138029</div></div>'+
+    '<div style="text-align:right"><h1>INVOICE</h1><div><b>'+esc(inv.num)+'</b></div><div class="muted">Date: '+fmtD(inv.sent||today())+'<br>Due: '+fmtD(inv.due||addDays(inv.sent||today(),n(inv.terms)||30))+'<br>Terms: Net '+(n(inv.terms)||30)+'</div></div></div>'+
+    '<div class="bar"></div><div><b>Bill to</b><br>'+esc(inv.gc||j.gc||"")+'</div><div style="margin-top:10px"><b>Job</b><br>'+esc(j.name||"")+(j.site?'<br>'+esc(j.site):'')+'<br><span class="muted">Work period: '+fmtD(inv.from)+' to '+fmtD(inv.to)+'</span></div>'+
+    '<table><thead><tr><th>Description</th><th class="r">Hours</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead><tbody>'+rows+'<tr class="tot"><td colspan="3">Total due</td><td class="r">'+money(inv.amount)+'</td></tr></tbody></table>'+
+    '<p class="muted" style="margin-top:18px">Labor only. Please make checks payable to Vale\'s Welding LLC. Thank you.</p>'+
+    '<h3 style="margin-top:30px">Daily hours</h3><table><thead><tr><th>Date</th><th>Person</th><th class="r">Hours</th></tr></thead><tbody>'+days+'</tbody></table>'+
+    '<script>window.onload=function(){setTimeout(function(){window.print();},300);};<\/script></body></html>');
+  w.document.close();
+}
+
+/* ---------- Worker pay ---------- */
+var payUntil=null;
+function vPay(){
+  var T=today();var fri=payUntil||friday(weekStart(addDays(T,-7)));
+  var due=all("hours").filter(function(x){return !x.pay&&!isOwner(workerOf(x))&&x.date<=addDays(weekStart(fri),6);});
+  var per={};due.forEach(function(x){per[x.worker]=per[x.worker]||{h:0,amt:0,ids:[]};per[x.worker].h+=n(x.hours);per[x.worker].amt+=hourCost(x);per[x.worker].ids.push(x.id);});
+  var h='<h2>Worker pay</h2><p class="sub">Friday checks for 1099 workers. Pick the week, enter each check number, and record it. The hours get marked paid.</p>';
+  h+='<div class="card"><div class="row"><label style="margin:0">Pay hours through the week of</label><input type="date" id="payWk" value="'+weekStart(fri)+'" style="width:auto"><span class="note">Check date</span><input type="date" id="payDate" value="'+(T)+'" style="width:auto"></div>';
+  var ks=Object.keys(per);
+  h+='<div class="tbl" style="margin-top:12px"><table><thead><tr><th>Worker</th><th class="r">Hours</th><th class="r">Amount</th><th>Check #</th><th></th></tr></thead><tbody>';
+  if(!ks.length)h+='<tr><td colspan="5" class="empty">Nobody is owed for hours up to that week.</td></tr>';
+  ks.forEach(function(id){var p=per[id];h+='<tr><td><b>'+esc(name(id))+'</b>'+(R[id]&&R[id].w9!=="Yes"?' <span class="pill p-bad">No W-9 yet</span>':'')+'</td><td class="r num">'+hrs(p.h)+'</td><td class="r num"><b>'+money(p.amt)+'</b></td><td><input data-live="0" id="chk-'+id+'" placeholder="1001" style="max-width:120px"></td><td class="r"><button class="btn sm pri" data-payw="'+id+'">Record check</button></td></tr>';});
+  h+='</tbody></table></div><p class="note" style="margin-top:8px">No taxes are taken out for 1099 workers. Remind them to set aside about 20 to 25% for their own taxes.</p></div>';
+  var list=all("pay").sort(byDate);
+  h+='<h3 class="sec">Checks written</h3><div class="tbl"><table><thead><tr><th>Date</th><th>Worker</th><th>Check #</th><th class="r">Hours</th><th class="r">Amount</th><th></th></tr></thead><tbody>';
+  if(!list.length)h+='<tr><td colspan="6" class="empty">No checks recorded yet.</td></tr>';
+  list.forEach(function(p){h+='<tr><td class="num">'+fmtD(p.date)+'</td><td>'+esc(name(p.worker))+'</td><td class="mono">'+esc(p.check||"")+'</td><td class="r num">'+hrs(p.hours)+'</td><td class="r num">'+money(p.amount)+'</td><td class="r"><button class="btn sm del" data-delp="'+p.id+'">Undo</button></td></tr>';});
+  h+='</tbody></table></div>';
+  AFTER.push(function(){var wk=$("#payWk");if(wk)wk.onchange=function(){payUntil=friday(weekStart(wk.value));render();};});
+  vPay.per=per;return h;
+}
+document.addEventListener("click",function(e){
+  var b;
+  if((b=e.target.closest("[data-payw]"))){var id=b.dataset.payw,p=(vPay.per||{})[id];if(!p)return;var chk=($("#chk-"+id)||{}).value||"";var d=($("#payDate")||{}).value||today();
+    var rec={id:uid("p"),t:"pay",date:d,worker:id,amount:Math.round(p.amt*100)/100,hours:p.h,check:chk,week:$("#payWk").value,note:""};
+    var upd=p.ids.map(function(hid){var c=Object.assign({},R[hid]);c.pay=rec.id;return c;});save([rec].concat(upd));render();toast("Check recorded for "+name(id));}
+  else if((b=e.target.closest("[data-delp]"))&&confirmDel("this check record (its hours go back to unpaid)")){var pid=b.dataset.delp;var upd2=all("hours").filter(function(x){return x.pay===pid;}).map(function(x){var c=Object.assign({},x);c.pay="";return c;});save(upd2,[pid]);render();}
+});
+
+/* ---------- Expenses ---------- */
+var CATS=["Insurance","Fuel","Tools & equipment","Supplies & consumables","Vehicle","Phone & internet","Software & website","Licenses & fees","Office","Meals","Other"];
+var expFilter="all";
+function vExpenses(){
+  var h='<h2>Expenses & bills</h2><p class="sub">Anything Vale\'s pays for. Tag it to a job when it was for that job. Bills that are coming up stay "Due" until you mark them paid.</p>';
+  h+='<div class="card"><form class="form" id="eForm">'+
+    '<div><label>Date</label><input type="date" name="date" value="'+today()+'"></div>'+
+    '<div><label>Category</label><select name="category">'+opts(CATS,"Supplies & consumables")+'</select></div>'+
+    '<div class="wide"><label>Paid to</label><input name="vendor" placeholder="Home Depot, Shell, ..." required></div>'+
+    '<div><label>Amount</label><input name="amount" inputmode="decimal" placeholder="0.00" required></div>'+
+    '<div><label>Job (optional)</label><select name="job">'+jobOpts("", "No job")+'</select></div>'+
+    '<div><label>Status</label><select name="status">'+opts(["Paid","Due"],"Paid")+'</select></div>'+
+    '<div><label>Note</label><input name="note" placeholder="Optional"></div>'+
+    '<div><button class="btn pri" type="submit" style="width:100%">Add expense</button></div>'+
+  '</form></div>';
+  var list=all("expense").filter(function(e){return expFilter==="all"||e.status===expFilter;}).sort(function(a,b){return expFilter==="Due"?String(a.date).localeCompare(String(b.date)):byDate(a,b);});
+  var tot=list.reduce(function(s,e){return s+n(e.amount);},0);
+  h+='<div class="row sec">'+["all","Due","Paid"].map(function(f){return '<button class="btn sm'+(f===expFilter?" pri":"")+'" data-ef="'+f+'">'+(f==="all"?"All":f)+'</button>';}).join("")+'<span class="spacer"></span><span class="note num">'+list.length+' items · '+money(tot)+'</span></div>';
+  h+='<div class="tbl" style="margin-top:10px"><table><thead><tr><th>Date</th><th>Paid to</th><th>Category</th><th>Job</th><th class="r">Amount</th><th>Status</th><th></th></tr></thead><tbody>';
+  if(!list.length)h+='<tr><td colspan="7" class="empty">Nothing here.</td></tr>';
+  list.forEach(function(e){var late=e.status!=="Paid"&&e.date<today();h+='<tr><td class="num">'+fmtD(e.date)+'</td><td>'+esc(e.vendor)+(e.note?'<div class="note">'+esc(e.note)+'</div>':'')+'</td><td>'+esc(e.category)+'</td><td>'+esc(name(e.job))+'</td><td class="r num">'+money(e.amount)+'</td><td><span class="pill '+(e.status==="Paid"?"p-good":late?"p-bad":"p-warn")+'">'+(late?"Late":esc(e.status))+'</span></td><td class="r"><div class="row" style="justify-content:flex-end">'+(e.status!=="Paid"?'<button class="btn sm" data-paybill="'+e.id+'">Mark paid</button>':'')+'<button class="btn sm del" data-dele="'+e.id+'">Delete</button></div></td></tr>';});
+  h+='</tbody></table></div>';
+  AFTER.push(function(){var f=$("#eForm");if(!f)return;f.onsubmit=function(ev){ev.preventDefault();var d=Object.fromEntries(new FormData(f));if(!n(d.amount)){toast("Enter the amount");return;}
+    save([{id:uid("e"),t:"expense",date:d.date,category:d.category,vendor:d.vendor,amount:n(d.amount),job:d.job,status:d.status,note:d.note||""}]);render();toast("Expense added");};});
+  return h;
+}
+document.addEventListener("click",function(e){var b;if((b=e.target.closest("[data-ef]"))){expFilter=b.dataset.ef;render();}else if((b=e.target.closest("[data-dele]"))&&confirmDel("this expense")){save([],[b.dataset.dele]);render();}});
+
+/* ---------- Jobs ---------- */
+function vJobs(){
+  var h='<h2>Jobs</h2><p class="sub">One row per job. The bill rate is what Vale\'s charges the GC per hour, per person. Terms are how many days the GC has to pay.</p>';
+  h+='<div class="card"><form class="form" id="jForm">'+
+    '<div class="wide"><label>Job name</label><input name="name" placeholder="Memorial Hospital chiller room" required></div>'+
+    '<div class="wide"><label>GC / customer</label><input name="gc" value="Mock Plumbing & Mechanical"></div>'+
+    '<div class="wide"><label>Site address</label><input name="site" placeholder="Optional"></div>'+
+    '<div><label>Bill rate $/hr</label><input name="rate" inputmode="decimal" placeholder="0.00"></div>'+
+    '<div><label>Terms (days)</label><input name="terms" inputmode="numeric" value="30"></div>'+
+    '<div><label>Start</label><input type="date" name="start"></div>'+
+    '<div><label>Status</label><select name="status">'+opts(["Upcoming","Active","Done"],"Upcoming")+'</select></div>'+
+    '<div><button class="btn pri" type="submit" style="width:100%">Add job</button></div>'+
+  '</form></div>';
+  h+='<div class="tbl sec"><table><thead><tr><th>Job</th><th>GC</th><th class="r">Bill rate</th><th class="r">Terms</th><th>Start</th><th>Status</th><th></th></tr></thead><tbody>';
+  var list=all("job");if(!list.length)h+='<tr><td colspan="7" class="empty">No jobs yet.</td></tr>';
+  list.forEach(function(j){h+='<tr><td><b>'+esc(j.name)+'</b>'+(j.site?'<div class="note">'+esc(j.site)+'</div>':'')+(j.notes?'<div class="note">'+esc(j.notes)+'</div>':'')+'</td><td>'+esc(j.gc)+'</td><td class="r num">'+(n(j.rate)?money(j.rate):'<span class="pill p-warn">Set rate</span>')+'</td><td class="r num">'+(n(j.terms)||30)+'</td><td class="num">'+fmtD(j.start)+'</td><td><select data-live="0" data-jstatus="'+j.id+'" style="min-height:32px;padding:3px 8px">'+opts(["Upcoming","Active","Done"],j.status)+'</select></td><td class="r"><button class="btn sm" data-tab="sheet" data-sheet="job">Edit in sheet</button></td></tr>';});
+  h+='</tbody></table></div>';
+  AFTER.push(function(){var f=$("#jForm");if(!f)return;f.onsubmit=function(e){e.preventDefault();var d=Object.fromEntries(new FormData(f));save([{id:uid("j"),t:"job",name:d.name,gc:d.gc,site:d.site,rate:n(d.rate)||"",terms:n(d.terms)||30,start:d.start,status:d.status,notes:""}]);render();toast("Job added");};
+    document.querySelectorAll("[data-jstatus]").forEach(function(s){s.onchange=function(){var r=Object.assign({},R[s.dataset.jstatus]);r.status=s.value;save([r]);render();};});});
+  return h;
+}
+
+/* ---------- Workers ---------- */
+function vWorkers(){
+  var yr=today().slice(0,4);
+  var h='<h2>Workers</h2><p class="sub">Before anyone\'s first day: a W-9, and they\'re added to Vale\'s insurance. 1099s are due by January 31 for anyone paid $600 or more in the year.</p>';
+  h+='<div class="card"><form class="form" id="wForm">'+
+    '<div class="wide"><label>Name</label><input name="name" required></div>'+
+    '<div><label>Type</label><select name="role">'+opts(["1099 worker","Owner"],"1099 worker")+'</select></div>'+
+    '<div><label>Pay rate $/hr</label><input name="rate" inputmode="decimal" placeholder="0.00"></div>'+
+    '<div><label>Phone</label><input name="phone" inputmode="tel"></div>'+
+    '<div><label>W-9 received</label><select name="w9">'+opts(["No","Yes"],"No")+'</select></div>'+
+    '<div><label>On insurance</label><select name="insured">'+opts(["No","Yes"],"No")+'</select></div>'+
+    '<div><label>Start date</label><input type="date" name="start"></div>'+
+    '<div><button class="btn pri" type="submit" style="width:100%">Add worker</button></div>'+
+  '</form></div>';
+  h+='<div class="tbl sec"><table><thead><tr><th>Name</th><th>Type</th><th class="r">Pay rate</th><th>W-9</th><th>Insurance</th><th class="r">Paid '+yr+'</th><th>1099</th><th></th></tr></thead><tbody>';
+  all("worker").forEach(function(w){var paid=all("pay").filter(function(p){return p.worker===w.id&&inYear(p.date,yr);}).reduce(function(s,p){return s+n(p.amount);},0);var own=isOwner(w);
+    h+='<tr><td><b>'+esc(w.name)+'</b>'+(w.phone?'<div class="note">'+esc(w.phone)+'</div>':'')+'</td><td>'+esc(w.role)+'</td><td class="r num">'+(own?'<span class="note">n/a</span>':money(w.rate))+'</td><td>'+(own?'':yn(w.w9))+'</td><td>'+(own?'':yn(w.insured))+'</td><td class="r num">'+(own?'':money(paid))+'</td><td>'+(own?'':paid>=600?'<span class="pill p-blue">File 1099</span>':'<span class="note">under $600</span>')+'</td><td class="r"><button class="btn sm" data-tab="sheet" data-sheet="worker">Edit in sheet</button></td></tr>';});
+  h+='</tbody></table></div>';
+  AFTER.push(function(){var f=$("#wForm");if(!f)return;f.onsubmit=function(e){e.preventDefault();var d=Object.fromEntries(new FormData(f));save([{id:uid("w"),t:"worker",name:d.name,role:d.role,rate:n(d.rate)||"",phone:d.phone,w9:d.w9,insured:d.insured,start:d.start,notes:""}]);render();toast("Worker added");};});
+  return h;
+}
+function yn(v){return v==="Yes"?'<span class="pill p-good">Yes</span>':'<span class="pill p-bad">No</span>';}
+
+/* ---------- Sheet (live, editable, same data) ---------- */
+var SHEETS={
+  hours:{label:"Hours",cols:[["date","Date","date"],["worker","Person","worker"],["job","Job","job"],["hours","Hours","num"],["payRate","Pay rate","num"],["billRate","Bill rate","num"],["note","Note","text"],["_inv","Invoice","ro"],["_pay","Paid by check","ro"]]},
+  invoice:{label:"Invoices",cols:[["num","Invoice #","text"],["job","Job","job"],["gc","Bill to","text"],["from","From","date"],["to","To","date"],["amount","Amount","num"],["sent","Sent","date"],["due","Due","date"],["paid","Paid","date"],["notes","Notes","text"]]},
+  pay:{label:"Worker pay",cols:[["date","Date","date"],["worker","Worker","worker"],["check","Check #","text"],["hours","Hours","num"],["amount","Amount","num"],["note","Note","text"]]},
+  expense:{label:"Expenses & bills",cols:[["date","Date","date"],["vendor","Paid to","text"],["category","Category","cat"],["amount","Amount","num"],["job","Job","job"],["status","Status","status"],["note","Note","text"]]},
+  job:{label:"Jobs",cols:[["name","Job","text"],["gc","GC","text"],["site","Site","text"],["rate","Bill rate","num"],["terms","Terms days","num"],["start","Start","date"],["status","Status","jstatus"],["notes","Notes","text"]]},
+  worker:{label:"Workers",cols:[["name","Name","text"],["role","Type","role"],["rate","Pay rate","num"],["phone","Phone","text"],["w9","W-9","yn"],["insured","On insurance","yn"],["start","Start","date"],["notes","Notes","text"]]}
+};
+var sheetT=ls("vales_books_sheet")||"hours";
+document.addEventListener("click",function(e){var b=e.target.closest("[data-sheet]");if(b){sheetT=b.dataset.sheet;ls("vales_books_sheet",sheetT);if(TAB==="sheet")render();}});
+function cellVal(r,c){if(c[0]==="_inv")return r.inv?(R[r.inv]||{}).num||"yes":"";if(c[0]==="_pay")return r.pay?((R[r.pay]||{}).check?"#"+(R[r.pay]||{}).check:"yes"):"";return r[c[0]];}
+function vSheet(){
+  var S=SHEETS[sheetT];var rows=all(sheetT==="hours"?"hours":sheetT).sort(sheetT==="job"||sheetT==="worker"?function(a,b){return String(a.name).localeCompare(String(b.name));}:byDate);
+  if(sheetT==="invoice")rows.sort(function(a,b){return String(b.num).localeCompare(String(a.num));});
+  var h='<h2>Sheet</h2><p class="sub">The same numbers as the other tabs, as a spreadsheet. Edit any cell and it saves for both of you. Download the whole book as Excel for your accountant or Google Sheets.</p>';
+  h+='<div class="row">'+Object.keys(SHEETS).map(function(k){return '<button class="btn sm'+(k===sheetT?" pri":"")+'" data-sheet="'+k+'">'+SHEETS[k].label+'</button>';}).join("")+'<span class="spacer"></span><button class="btn sm" id="addRow">+ Add row</button><button class="btn sm" id="dlX">Download Excel</button><button class="btn sm" id="dlC">Download CSV</button></div>';
+  h+='<div class="sheet" style="margin-top:10px"><table><thead><tr><th>#</th>'+S.cols.map(function(c){return '<th>'+esc(c[1])+'</th>';}).join("")+'<th></th></tr></thead><tbody>';
+  if(!rows.length)h+='<tr><td colspan="'+(S.cols.length+2)+'" class="empty">No rows yet. Use + Add row.</td></tr>';
+  rows.forEach(function(r,i){h+='<tr><td class="rn">'+(i+1)+'</td>'+S.cols.map(function(c){return '<td>'+cell(r,c)+'</td>';}).join("")+'<td class="rn"><button class="btn sm del" data-delrow="'+r.id+'" title="Delete row" style="min-height:26px;padding:0 7px">×</button></td></tr>';});
+  var numCols=S.cols.filter(function(c){return c[2]==="num"&&/amount|hours/.test(c[0]);});
+  if(rows.length&&numCols.length){h+='<tr><td class="rn">Σ</td>'+S.cols.map(function(c){return numCols.indexOf(c)>=0?'<td class="ro num"><b>'+(c[0]==="hours"?hrs:money)(rows.reduce(function(s,r){return s+n(r[c[0]]);},0))+'</b></td>':'<td></td>';}).join("")+'<td></td></tr>';}
+  h+='</tbody></table></div><p class="note" style="margin-top:8px">Changes from the other person show up within about 15 seconds.</p>';
+  AFTER.push(function(){
+    document.querySelectorAll("[data-cell]").forEach(function(el){el.onchange=function(){var p=el.dataset.cell.split("|");var r=Object.assign({},R[p[0]]);if(!r.id)return;var col=SHEETS[sheetT].cols.filter(function(c){return c[0]===p[1];})[0];var v=el.value;if(col&&col[2]==="num")v=v===""?"":n(v);r[p[1]]=v;
+      if(sheetT==="invoice"&&p[1]==="sent"&&v&&!r.due)r.due=addDays(v,n(r.terms)||30);save([r]);};});
+    var ar=$("#addRow");if(ar)ar.onclick=function(){var base={hours:{t:"hours",date:today(),worker:"",job:"",hours:"",payRate:"",billRate:"",note:"",inv:"",pay:""},invoice:{t:"invoice",num:nextInvNum(),job:"",gc:"",from:"",to:"",amount:"",sent:"",due:"",paid:"",terms:30,notes:""},pay:{t:"pay",date:today(),worker:"",check:"",hours:"",amount:"",note:""},expense:{t:"expense",date:today(),vendor:"",category:"Other",amount:"",job:"",status:"Paid",note:""},job:{t:"job",name:"New job",gc:"",site:"",rate:"",terms:30,start:"",status:"Upcoming",notes:""},worker:{t:"worker",name:"New worker",role:"1099 worker",rate:"",phone:"",w9:"No",insured:"No",start:"",notes:""}}[sheetT];
+      var r=Object.assign({id:uid(sheetT.charAt(0))},base);save([r]);render();};
+    var x=$("#dlX");if(x)x.onclick=dlExcel;var c=$("#dlC");if(c)c.onclick=dlCsv;
+  });
+  return h;
+}
+function cell(r,c){
+  var v=cellVal(r,c),k='data-cell="'+r.id+"|"+c[0]+'"';
+  switch(c[2]){
+    case "ro":return '<div class="ro">'+esc(v||"")+'</div>';
+    case "date":return '<input type="date" '+k+' value="'+esc(v||"")+'">';
+    case "num":return '<input inputmode="decimal" class="num" '+k+' value="'+esc(v===""||v==null?"":v)+'">';
+    case "worker":return '<select '+k+'>'+workerOpts(v,"")+'</select>';
+    case "job":return '<select '+k+'>'+jobOpts(v,"")+'</select>';
+    case "cat":return '<select '+k+'>'+opts(CATS,v)+'</select>';
+    case "status":return '<select '+k+'>'+opts(["Paid","Due"],v)+'</select>';
+    case "jstatus":return '<select '+k+'>'+opts(["Upcoming","Active","Done"],v)+'</select>';
+    case "role":return '<select '+k+'>'+opts(["1099 worker","Owner"],v)+'</select>';
+    case "yn":return '<select '+k+'>'+opts(["No","Yes","n/a"],v)+'</select>';
+    default:return '<input '+k+' value="'+esc(v==null?"":v)+'">';
+  }
+}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-delrow]");if(!b)return;var r=R[b.dataset.delrow];if(!r)return;
+  if((r.t==="hours"&&(r.inv||r.pay))){toast("These hours are on an invoice or a check. Remove that first.");return;}
+  if(confirmDel("this row")){var upd=[];if(r.t==="invoice")upd=all("hours").filter(function(x){return x.inv===r.id;}).map(function(x){var c=Object.assign({},x);c.inv="";return c;});
+    if(r.t==="pay")upd=all("hours").filter(function(x){return x.pay===r.id;}).map(function(x){var c=Object.assign({},x);c.pay="";return c;});save(upd,[r.id]);render();}});
+function tableFor(t){var S=SHEETS[t];var rows=all(t);var head=S.cols.map(function(c){return c[1];});
+  var out=rows.map(function(r){return S.cols.map(function(c){var v=cellVal(r,c);if(c[2]==="worker"||c[2]==="job")v=name(v);if(c[2]==="num")v=v===""||v==null?"":n(v);return v==null?"":v;});});
+  out.sort(function(a,b){return String(b[0]).localeCompare(String(a[0]));});return [head].concat(out);}
+function dlExcel(){if(!window.XLSX){toast("Still loading, try again in a second");return;}var wb=XLSX.utils.book_new();Object.keys(SHEETS).forEach(function(k){XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(tableFor(k)),SHEETS[k].label.replace(/[&]/g,"and"));});XLSX.writeFile(wb,"Vales Welding Books "+today()+".xlsx");}
+function dlCsv(){var a=tableFor(sheetT);var csv=a.map(function(r){return r.map(function(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(",");}).join("\n");var b=new Blob([csv],{type:"text/csv"});var u=URL.createObjectURL(b);var l=document.createElement("a");l.href=u;l.download="Vales "+SHEETS[sheetT].label+" "+today()+".csv";document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);}
+
+/* ---------- boot ---------- */
+function applyTheme(){var t=ls(THEME_KEY);if(t)document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");}
+$("#themeBtn").onclick=function(){var cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");ls(THEME_KEY,cur==="dark"?"light":"dark");applyTheme();};
+$("#outBtn").onclick=function(){ls(TOKEN_KEY,null);location.reload();};
+var poll=null;
+function showLogin(){$("#app").hidden=true;$("#login").hidden=false;if(poll)clearInterval(poll);setTimeout(function(){$("#pw").focus();},50);}
+function start(){$("#login").hidden=true;$("#app").hidden=false;TAB=ls("vales_books_tab")||"overview";drawTabs();$("#main").innerHTML='<p class="sub">Loading…</p>';load();
+  if(poll)clearInterval(poll);poll=setInterval(function(){if(!document.hidden)load();},15000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)load();});
+  document.addEventListener("focusout",function(e){if(!(e.target.dataset&&e.target.dataset.cell))return;setTimeout(function(){if(!editingNow()&&pending===0)render();},600);});}
+$("#loginForm").onsubmit=function(e){e.preventDefault();var err=$("#loginErr");err.hidden=true;
+  fetch("/api/fin-auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("#pw").value})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});})
+  .then(function(x){if(x.ok&&x.j.token){ls(TOKEN_KEY,x.j.token);start();}else{err.textContent=x.j.error==="not_configured"?"The finance page isn't set up yet.":"Wrong password.";err.hidden=false;}})
+  .catch(function(){err.textContent="Can't connect right now.";err.hidden=false;});};
+applyTheme();
+if(ls(TOKEN_KEY))start();else showLogin();
+})();
+</script>
+</body>
+</html>
